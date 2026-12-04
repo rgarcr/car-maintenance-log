@@ -1,0 +1,15 @@
+import express from 'express'
+import "dotenv/config"
+import{authRouter} from "./routes/auth.js"
+
+const PORT = process.env.PORT || 8080
+const app = express()
+
+app.use("/auth", authRouter)
+
+
+app.listen(PORT, ()=>{
+    console.log(`server running at Port http:/localhost:${PORT}`)
+}).on('error', (err)=>{
+    console.error("Failed to start server", err)
+})
