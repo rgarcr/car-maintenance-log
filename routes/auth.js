@@ -1,11 +1,9 @@
 import express from "express";
-
+import { registerUser } from "../controllers/authController.js";
+import { validateRegister } from "../middleware/validateAuth.js";
 export const authRouter = express.Router();
 
-authRouter.post("/register", (req, res)=> {
-    console.log("register route test")
-    res.send("register route test")
-})
+authRouter.post("/register", validateRegister ,registerUser)
 
 authRouter.post("/login", (req, res)=> {
     console.log("login route test")
