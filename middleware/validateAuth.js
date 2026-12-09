@@ -3,7 +3,6 @@ import validator from "validator"
 export function validateRegister(req, res, next) {
     try {
         let { username, email, password, firstname, lastname } = req.body ?? {}
-        //should this be 
         username = typeof username === 'string' ? username.trim() : '';
         email = typeof email === 'string' ? email.trim().toLowerCase() : '';
         firstname = typeof firstname === 'string' ? firstname.trim() : '';
