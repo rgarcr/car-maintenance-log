@@ -1,8 +1,15 @@
-//register user
-export function registerUser(req, res) {
-    console.log(req.body)
+import { createUser } from "../services/authService.js"
 
-    res.status(200).json({ "message": "user created" })
+//register user
+export async function registerUser(req, res) {
+    try {
+        await createUser(req.body)
+        res.status(200).json({ message: "user created" })
+    }
+    catch (error) {
+        console.error("Failed to register user: ", error.message)
+        res.status(500).json({ error: 'Registration failed. Please try again.' })
+    }
 }
 
 //login user
