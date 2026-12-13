@@ -5,12 +5,12 @@ export const authRouter = express.Router();
 
 authRouter.post("/register", validateRegister ,registerUser)
 
-authRouter.post("/login", (req, res, next)=> {
+authRouter.post("/login", (req, res)=> {
     console.log("login route test")
     res.send("login route test")
 })
 
-authRouter.delete("/logout", (req, res, next)=> {
+authRouter.delete("/logout", (req, res)=> {
     console.log("logout route test")
     res.send("logout route test")
 })
