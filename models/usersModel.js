@@ -11,7 +11,14 @@ export class userRepository {
 
     static async getUserByEmailOrUsername(username, email){
         const res = await pool.query('SELECT public_id FROM users WHERE username = $1 or email = $2', [username, email])
-        return res.rows[0];
+        return res.rows[0]
+    }
+
+
+    static async findUserPassword(public_id){
+        const res = await pool.query('SELECT password FROM users WHERE public_id = $1', [public_id])
+        return res.rows[0]
     }
   
 }
+
