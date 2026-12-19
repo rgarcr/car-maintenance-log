@@ -1,10 +1,10 @@
 import validator from "validator"
 
 export function validateRegister(req, res, next) {
-    try {
         let { username, email, password, firstname, lastname } = req.body ?? {}
         username = typeof username === 'string' ? username.trim() : '';
         email = typeof email === 'string' ? email.trim().toLowerCase() : '';
+        password = typeof password === 'string' ? password : '';
         firstname = typeof firstname === 'string' ? firstname.trim() : '';
         lastname = typeof lastname === 'string' ? lastname.trim() : '';
 
@@ -24,13 +24,10 @@ export function validateRegister(req, res, next) {
 
         req.body.username = username
         req.body.email = email
+        req.body.password = password
         req.body.firstname = firstname
         req.body.lastname = lastname || null
 
         next()
-    }
-    catch (err) {
-        next(err)
-    }
-
 }
+
