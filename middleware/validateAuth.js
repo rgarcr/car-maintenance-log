@@ -30,3 +30,14 @@ export function validateRegister(req, res, next) {
     next()
 }
 
+export function validateLogin(req, res, next) {
+    let { identifier, password } = req.body ?? {}
+    identifier = typeof identifier === 'string' ? identifier.trim().toLowerCase() : '';
+    password = typeof password === 'string' ? password : '';
+
+    if (!identifier || !password)
+        return res.status(400).json({ error: "missing fields" })
+
+    req.body.identifier = identifier
+    next()
+}
